@@ -22,35 +22,43 @@ Document at least 3 bugs you found. Add rows as needed.
 
 ## 2. How did you use AI as a teammate?
 
-**Correct AI suggestion:** Claude correctly identified that the hints were 
-backwards in check_guess — when guess > secret it was showing "Go HIGHER!" 
-instead of "Go LOWER!". I verified this by guessing 90 when the secret was 
-38 and confirming the correct hint appeared after the fix.
+I used Claude as my AI assistant throughout this project.
 
-**Incorrect/misleading AI suggestion:** Claude initially suggested the 
-update_score function needed fixing but the scoring logic still deducts 
-points on every wrong guess. I verified by playing the game and watching 
-the score go negative, so I accepted this as intended game behavior.
+**Correct AI suggestion:** Claude correctly identified that the hints were 
+backwards in the check_guess function. When guess > secret it was showing 
+"Go HIGHER!" instead of "Go LOWER!". I verified this by guessing 90 when 
+the secret was 38 and confirming the correct hint appeared after the fix.
+
+**Incorrect/misleading AI suggestion:** Claude initially suggested fixing 
+the update_score function completely, but the score going slightly negative 
+is actually intended game behavior — points are deducted for wrong guesses. 
+I verified by playing the game and decided to keep the deduction logic
 
 ---
 
 ## 3. Debugging and testing your fixes
 
-I verified fixes by running pytest and all 6 tests passed. I also manually 
-tested the game in the browser by guessing numbers higher and lower than 
-the secret to confirm hints were correct. AI helped me generate the pytest 
-cases for check_guess, parse_guess, and update_score.
+I verified fixes by running pytest in the terminal — all 6 tests passed. 
+I also manually tested the game in the browser by guessing numbers higher 
+and lower than the secret number to confirm hints were correct. Claude 
+helped me generate pytest cases for check_guess, parse_guess, and 
+update_score functions
 ---
 
 ## 4. What did you learn about Streamlit and state?
 
-- How would you explain Streamlit "reruns" and session state to a friend who has never used Streamlit?
-
+Streamlit reruns the entire script from top to bottom every time a user 
+interacts with the app, like clicking a button or typing input. Session 
+state is like a memory box that saves important values between those 
+reruns — without it, variables like attempts and score would reset to 
+zero every time the page refreshes.
 ---
 
 ## 5. Looking ahead: your developer habits
 
-- What is one habit or strategy from this project that you want to reuse in future labs or projects?
-  - This could be a testing habit, a prompting strategy, or a way you used Git.
-- What is one thing you would do differently next time you work with AI on a coding task?
-- In one or two sentences, describe how this project changed the way you think about AI generated code.
+One habit I want to reuse is writing pytest cases after every bug fix to 
+verify the fix actually works. Next time I would ask the AI to explain 
+its reasoning before applying any suggested code change, rather than 
+just accepting it. This project changed how I think about AI-generated 
+code — it can have subtle, hard-to-spot bugs that look correct but 
+behave incorrectly at runtime.

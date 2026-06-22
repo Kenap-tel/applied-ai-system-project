@@ -1,54 +1,29 @@
-# 🎮 Game Glitch Investigator: The Impossible Guesser
+# 🎮 Game Glitch Investigator
 
-## 🚨 The Situation
+A buggy AI-generated number guessing game that I debugged and fixed as part of CodePath AI110 Project 1.
 
-You asked an AI to build a simple "Number Guessing Game" using Streamlit.
-It wrote the code, ran away, and now the game is unplayable. 
+## 🐛 Bugs Found and Fixed
 
-- You can't win.
-- The hints lie to you.
-- The secret number seems to have commitment issues.
+1. **Attempts counter started at 4 instead of 8** — fixed by initializing `attempts` to `0` instead of `1`
+2. **Hints were backwards** — fixed by swapping the messages in `check_guess` so "Go LOWER!" shows when guess is too high
+3. **Secret number converted to string on even attempts** — fixed by removing the string conversion logic that broke comparisons
 
-## 🛠️ Setup
+## 🔧 Refactoring
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run the broken app: `python -m streamlit run app.py`
+Moved core game logic (`check_guess`, `parse_guess`, `update_score`) from `app.py` into `logic_utils.py` for cleaner separation of concerns.
 
-## 🕵️‍♂️ Your Mission
+## ✅ Tests
 
-1. **Play the game.** Open the "Developer Debug Info" tab in the app to see the secret number. Try to win.
-2. **Find the State Bug.** Why does the secret number change every time you click "Submit"? Ask ChatGPT: *"How do I keep a variable from resetting in Streamlit when I click a button?"*
-3. **Fix the Logic.** The hints ("Higher/Lower") are wrong. Fix them.
-4. **Refactor & Test.** - Move the logic into `logic_utils.py`.
-   - Run `pytest` in your terminal.
-   - Keep fixing until all tests pass!
-
-## 📝 Document Your Experience
-
-- [ ] Describe the game's purpose.
-- [ ] Detail which bugs you found.
-- [ ] Explain what fixes you applied.
-
-## 📸 Demo Walkthrough
-
-Describe your fixed game in numbered steps so a reader can follow along without watching a video:
-
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
-
-**Screenshot** *(optional)*: <!-- Insert a screenshot of your fixed, winning game here -->
-
-## 🧪 Test Results
-
-```
-# Paste your pytest output here, e.g.:
-# pytest tests/
-# ========================= X passed in 0.XXs =========================
+Run automated tests with:
+```bash
+pytest tests/test_game_logic.py -v
 ```
 
-## 🚀 Stretch Features
+All 6 tests pass covering hint logic, guess parsing, and score updates.
 
-- [ ] [If you choose to complete Challenge 4, describe the Enhanced UI changes here — a screenshot is optional]
+## 🚀 How to Run
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
