@@ -12,29 +12,34 @@ Answer each question in 3 to 5 sentences. Be specific and honest about what actu
 
 Document at least 3 bugs you found. Add rows as needed.
 
-| Input | Expected Behavior | Actual Behavior | Console Output / Error |
+| Input |          Expected Behavior | Actual Behavior | Console Output / Error |
 |-------|-------------------|-----------------|------------------------|
-| | | | |
-| | | | |
-| | | | |
+|Started new game|Attempts left:8     Attempts left:4    none
+|Guess of 50(secret=68)|"Go Higher"hint "Go lower"hint   none
+|After several guesses | Positive score  Score of-15     none
 
 ---
 
 ## 2. How did you use AI as a teammate?
 
-- Which AI tools did you use on this project (for example: ChatGPT, Gemini, Copilot)?
-- Give one example of an AI suggestion that was correct (including what the AI suggested and how you verified the result).
-- Give one example of an AI suggestion that was incorrect or misleading (including what the AI suggested and how you verified the result).
+**Correct AI suggestion:** Claude correctly identified that the hints were 
+backwards in check_guess — when guess > secret it was showing "Go HIGHER!" 
+instead of "Go LOWER!". I verified this by guessing 90 when the secret was 
+38 and confirming the correct hint appeared after the fix.
+
+**Incorrect/misleading AI suggestion:** Claude initially suggested the 
+update_score function needed fixing but the scoring logic still deducts 
+points on every wrong guess. I verified by playing the game and watching 
+the score go negative, so I accepted this as intended game behavior.
 
 ---
 
 ## 3. Debugging and testing your fixes
 
-- How did you decide whether a bug was really fixed?
-- Describe at least one test you ran (manual or using pytest)  
-  and what it showed you about your code.
-- Did AI help you design or understand any tests? How?
-
+I verified fixes by running pytest and all 6 tests passed. I also manually 
+tested the game in the browser by guessing numbers higher and lower than 
+the secret to confirm hints were correct. AI helped me generate the pytest 
+cases for check_guess, parse_guess, and update_score.
 ---
 
 ## 4. What did you learn about Streamlit and state?
