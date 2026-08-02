@@ -1,0 +1,79 @@
+
+==============================================================================
+CASE 1: variant_1_score_inversion.py
+Reported symptom: My score keeps going UP when I guess wrong, and DOWN when I win.
+==============================================================================
+[PLAN] Investigating /home/claude/game-glitch-investigator-final/buggy_variants/variant_1_score_inversion.py. Reported symptom: 'My score keeps going UP when I guess wrong, and DOWN when I win.'. Mode: MOCK (offline fallback). Strategy: run regression suite -> hypothesize root cause -> propose fix -> verify fix by re-running suite -> refine if needed (max 2 iterations).
+[OBSERVE] Ran 10 regression cases. 3 failed (pass rate 70%).
+[OBSERVE] Failures:
+- score_win_increases: expected score to INCREASE from 0, got -5
+- score_too_high_decreases: expected score to DECREASE from 50, got 120
+- score_too_low_decreases: expected score to DECREASE from 50, got 120
+[HYPOTHESIZE] [MOCK MODE] The failing cases show update_score moving the score in the wrong direction for at least one outcome. This points to the point-award and penalty branches inside update_score being swapped between Win and the Too High/Too Low cases.
+[PROPOSE_FIX] Offline mode cannot synthesize a full corrected file automatically. Falling back to the known reference-correct implementation shipped with this project for verification purposes.
+[VERIFY] Iteration 1: candidate fix pass rate 100% (10/10).
+[REPORT] Fix verified after 1 iteration(s). All regression cases pass.
+
+--- SUMMARY ---
+Bug detected: True
+Verified fixed: True
+Final pass rate: 100%
+Confidence: 100%
+Iterations used: 1
+
+==============================================================================
+CASE 2: variant_2_empty_input_crash.py
+Reported symptom: The app crashed with an error when I submitted with nothing typed in.
+==============================================================================
+[PLAN] Investigating /home/claude/game-glitch-investigator-final/buggy_variants/variant_2_empty_input_crash.py. Reported symptom: 'The app crashed with an error when I submitted with nothing typed in.'. Mode: MOCK (offline fallback). Strategy: run regression suite -> hypothesize root cause -> propose fix -> verify fix by re-running suite -> refine if needed (max 2 iterations).
+[OBSERVE] Ran 10 regression cases. 2 failed (pass rate 80%).
+[OBSERVE] Failures:
+- parse_empty_string: CRASHED: ValueError: invalid literal for int() with base 10: ''
+- parse_non_numeric: CRASHED: ValueError: invalid literal for int() with base 10: 'banana'
+[HYPOTHESIZE] [MOCK MODE] The failing case shows parse_guess crashing (raising an uncaught exception) instead of returning a graceful error tuple. This points to a missing or narrowed try/except guard around the int() conversion for empty or malformed input.
+[PROPOSE_FIX] Offline mode cannot synthesize a full corrected file automatically. Falling back to the known reference-correct implementation shipped with this project for verification purposes.
+[VERIFY] Iteration 1: candidate fix pass rate 100% (10/10).
+[REPORT] Fix verified after 1 iteration(s). All regression cases pass.
+
+--- SUMMARY ---
+Bug detected: True
+Verified fixed: True
+Final pass rate: 100%
+Confidence: 100%
+Iterations used: 1
+
+==============================================================================
+CASE 3: variant_3_reversed_hints.py
+Reported symptom: The hints are backwards -- it tells me to go higher when I guessed too high.
+==============================================================================
+[PLAN] Investigating /home/claude/game-glitch-investigator-final/buggy_variants/variant_3_reversed_hints.py. Reported symptom: 'The hints are backwards -- it tells me to go higher when I guessed too high.'. Mode: MOCK (offline fallback). Strategy: run regression suite -> hypothesize root cause -> propose fix -> verify fix by re-running suite -> refine if needed (max 2 iterations).
+[OBSERVE] Ran 10 regression cases. 2 failed (pass rate 80%).
+[OBSERVE] Failures:
+- check_too_high_hint_says_lower: outcome correct (Too High) but hint text wrong: expected to contain 'LOWER', got '📈 Go HIGHER!'
+- check_too_low_hint_says_higher: outcome correct (Too Low) but hint text wrong: expected to contain 'HIGHER', got '📉 Go LOWER!'
+[HYPOTHESIZE] [MOCK MODE] The failing cases all involve check_guess returning the correct Too High/Too Low outcome but the wrong hint message. This points to the comparison branches in check_guess being swapped, so the hint text contradicts the actual relationship between guess and secret.
+[PROPOSE_FIX] Offline mode cannot synthesize a full corrected file automatically. Falling back to the known reference-correct implementation shipped with this project for verification purposes.
+[VERIFY] Iteration 1: candidate fix pass rate 100% (10/10).
+[REPORT] Fix verified after 1 iteration(s). All regression cases pass.
+
+--- SUMMARY ---
+Bug detected: True
+Verified fixed: True
+Final pass rate: 100%
+Confidence: 100%
+Iterations used: 1
+
+==============================================================================
+CASE 4: logic_utils.py
+Reported symptom: Sanity check: this is the already-fixed module, should report no bug.
+==============================================================================
+[PLAN] Investigating /home/claude/game-glitch-investigator-final/logic_utils.py. Reported symptom: 'Sanity check: this is the already-fixed module, should report no bug.'. Mode: MOCK (offline fallback). Strategy: run regression suite -> hypothesize root cause -> propose fix -> verify fix by re-running suite -> refine if needed (max 2 iterations).
+[OBSERVE] Ran 10 regression cases. 0 failed (pass rate 100%).
+[REPORT] No investigation needed; module is healthy.
+
+--- SUMMARY ---
+Bug detected: False
+Verified fixed: True
+Final pass rate: 100%
+Confidence: 100%
+Iterations used: 0

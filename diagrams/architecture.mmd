@@ -1,0 +1,34 @@
+flowchart TD
+    A[Player / Grader reports a glitch<br/>e.g. 'score goes up when I lose'] --> B[run_demo.py or investigator_agent.py CLI]
+
+    B --> C[GlitchInvestigatorAgent.investigate]
+
+    subgraph Agent Loop
+        C --> D[PLAN<br/>Set investigation strategy given symptom + target file]
+        D --> E[OBSERVE<br/>Run built-in regression suite against target module]
+        E --> F{Any failures?}
+        F -- No --> G[REPORT: module healthy<br/>confidence 100%]
+        F -- Yes --> H[HYPOTHESIZE<br/>LLM call grounded in real failure evidence]
+        H --> I[PROPOSE FIX<br/>LLM generates corrected module source]
+        I --> J[VERIFY<br/>Apply fix in sandbox copy,<br/>re-run regression suite]
+        J --> K{All tests pass?}
+        K -- Yes --> L[REPORT: verified fix<br/>+ confidence + reasoning trace]
+        K -- No, iterations remain --> M[REFINE<br/>Feed remaining failures back into hypothesis]
+        M --> I
+        K -- No, out of iterations --> N[REPORT: partial fix<br/>confidence = final pass rate]
+    end
+
+    L --> O[Full trace logged to console + ai_interactions.md]
+    N --> O
+    G --> O
+
+    O --> P[Human review:<br/>README sample interactions,<br/>model_card.md reflection]
+
+    subgraph Reliability Layer
+        Q[tests/test_agent_reliability.py] --> C
+        Q --> R[Checks: bug detected correctly?<br/>Fix verified?<br/>Healthy module correctly left alone?]
+    end
+
+    style G fill:#d4edda,stroke:#28a745
+    style L fill:#d4edda,stroke:#28a745
+    style N fill:#fff3cd,stroke:#ffc107
